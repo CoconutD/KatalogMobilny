@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="KatalogMobilny.ListaProduktowPage"
+             Title="Lista produktów">
+    <Grid Padding="20" RowSpacing="10">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <Label Grid.Row="0" Text="Katalog produktów" FontSize="24" TextColor="#008BFF" HorizontalOptions="Center"/>
+
+        <CollectionView Grid.Row="1" x:Name="ListaProduktow">
+            <CollectionView.EmptyView>
+                <Label Text="Lista jest pusta" HorizontalOptions="Center" VerticalOptions="Center"/>
+            </CollectionView.EmptyView>
+        </CollectionView>
+
+        <VerticalStackLayout Grid.Row="2" Spacing="5">
+            <Label x:Name="EtykietaLiczba" Text="Produktów: 0" FontAttributes="Bold"/>
+        </VerticalStackLayout>
+    </Grid>
+</ContentPage>
