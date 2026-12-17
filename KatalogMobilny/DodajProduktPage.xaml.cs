@@ -121,5 +121,11 @@ namespace KatalogMobilny
                 EtykietaWartosc.Text = "Wartość: 0 zł";
             }
         }
+
+        private async void AnulujClicked(object sender, EventArgs e)
+        {
+            // ".." = wróć do poprzedniej strony
+            await Shell.Current.GoToAsync("..");
+        }
     }
 }

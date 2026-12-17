@@ -1,8 +1,14 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:local="clr-namespace:KatalogMobilny"
              x:Class="KatalogMobilny.ListaProduktowPage"
              Title="Lista produktów">
+
+    <ContentPage.ToolbarItems>
+        <ToolbarItem Text="Nowy" Clicked="NowyClicked"/>
+    </ContentPage.ToolbarItems>
+
     <Grid Padding="20" RowSpacing="10">
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto"/>
@@ -16,6 +22,38 @@
             <CollectionView.EmptyView>
                 <Label Text="Lista jest pusta" HorizontalOptions="Center" VerticalOptions="Center"/>
             </CollectionView.EmptyView>
+
+            <!-- jak wygląda jeden wiersz listy -->
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="local:Produkt">
+                    <VerticalStackLayout>
+                        <Grid Padding="10" ColumnSpacing="10">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+
+                            <VerticalStackLayout Grid.Column="0">
+                                <Label Text="{Binding Nazwa}" FontSize="16" FontAttributes="Bold"/>
+                                <Label Text="{Binding Kategoria}" FontSize="13" TextColor="Gray"/>
+                                <Label Text="{Binding Cena, StringFormat='Cena: {0} zł'}"/>
+                                <Label Text="{Binding Wartosc, StringFormat='Razem: {0} zł'}"/>
+                            </VerticalStackLayout>
+
+                            <Label Grid.Column="1" Text="{Binding Ilosc, StringFormat='{0} szt.'}" VerticalOptions="Center">
+                                <Label.Triggers>
+                                    <!-- jak ilość = 0 to piszemy "brak" na czerwono -->
+                                    <DataTrigger TargetType="Label" Binding="{Binding Ilosc}" Value="0">
+                                        <Setter Property="Text" Value="brak"/>
+                                        <Setter Property="TextColor" Value="Red"/>
+                                    </DataTrigger>
+                                </Label.Triggers>
+                            </Label>
+                        </Grid>
+                        <BoxView HeightRequest="1" Color="LightGray"/>
+                    </VerticalStackLayout>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
         </CollectionView>
 
         <VerticalStackLayout Grid.Row="2" Spacing="5">
@@ -26,9 +64,11 @@
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="*"/>
                     <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="*"/>
                 </Grid.ColumnDefinitions>
                 <Button Grid.Column="0" Text="Dodaj przykładowy" Clicked="DodajClicked"/>
                 <Button Grid.Column="1" Text="Usuń wybrany" Clicked="UsunClicked"/>
+                <Button Grid.Column="2" Text="+10 zł" Clicked="PodniesCeneClicked"/>
             </Grid>
         </VerticalStackLayout>
     </Grid>

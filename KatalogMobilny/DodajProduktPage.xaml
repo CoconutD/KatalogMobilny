@@ -56,6 +56,7 @@
                 <Button Grid.Column="0" Text="Dodaj" Clicked="DodajClicked"/>
                 <Button Grid.Column="1" Text="Wyczyść" Clicked="WyczyscClicked"/>
             </Grid>
+            <Button Text="Anuluj" Clicked="AnulujClicked"/>
             <Label x:Name="EtykietaWyniku" Text="Nie dodano jeszcze produktu"/>
         </VerticalStackLayout>
     </Grid>

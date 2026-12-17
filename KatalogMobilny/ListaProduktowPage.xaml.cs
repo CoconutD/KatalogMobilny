@@ -13,7 +13,7 @@ namespace KatalogMobilny
 
             produkty.Add(new Produkt("Ryzen 5 7600", 899, 3, "Procesory"));
             produkty.Add(new Produkt("MSI B650", 649, 2, "Płyty główne"));
-            produkty.Add(new Produkt("RTX 4060", 1399, 1, "Karty graficzne"));
+            produkty.Add(new Produkt("RTX 4060", 1399, 0, "Karty graficzne"));
             produkty.Add(new Produkt("Samsung 980 1TB", 299, 5, "Dyski SSD"));
 
             ListaProduktow.ItemsSource = produkty;
@@ -27,7 +27,7 @@ namespace KatalogMobilny
 
             foreach (Produkt produkt in produkty)
             {
-                suma += produkt.Wartosc();
+                suma += produkt.Wartosc;
             }
 
             EtykietaLiczba.Text = "Produktów: " + produkty.Count;
@@ -66,6 +66,25 @@ namespace KatalogMobilny
             ListaProduktow.SelectedItem = null;
             EtykietaWybrany.Text = "Usunięto: " + wybrany.Nazwa;
             Odswiez();
+        }
+
+        private void PodniesCeneClicked(object sender, EventArgs e)
+        {
+            if (ListaProduktow.SelectedItem == null)
+            {
+                EtykietaWybrany.Text = "Najpierw wybierz produkt z listy!";
+                return;
+            }
+
+            Produkt wybrany = (Produkt)ListaProduktow.SelectedItem;
+            wybrany.Cena = wybrany.Cena + 10;
+            EtykietaWybrany.Text = "Nowa cena " + wybrany.Nazwa + ": " + wybrany.Cena + " zł";
+            Odswiez();
+        }
+
+        private async void NowyClicked(object sender, EventArgs e)
+        {
+            await Shell.Current.GoToAsync(nameof(DodajProduktPage));
         }
     }
 }
